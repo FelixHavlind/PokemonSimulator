@@ -1,30 +1,59 @@
-﻿namespace PokemonSimulator;
+﻿using PokemonSimulator.PokemonFolder;
+
+namespace PokemonSimulator;
 
 internal static class Program
 {
-    static Attack _razorLeaf = new Attack("Razor Leaf", ElementType.Grass, 55);
-    static Attack _absorb = new Attack("Absorb", ElementType.Grass, 20);
-    static Attack _ember = new Attack("Ember", ElementType.Fire, 40);
-    static Attack _fireSpin = new Attack("Fire Spin", ElementType.Fire, 15);
-    static Attack _bubble = new Attack("Bubble", ElementType.Water, 20);
-    static Attack _aquaJet = new Attack("Aqua Jet", ElementType.Water, 40);
+    private static readonly Attack Absorb = new Attack("Absorb", ElementType.Grass, 20);
+    private static readonly Attack RazorLeaf = new Attack("Razor Leaf", ElementType.Grass, 55);
+    private static readonly Attack Ember = new Attack("Ember", ElementType.Fire, 40);
+    private static readonly Attack FireSpin = new Attack("Fire Spin", ElementType.Fire, 15);
+    private static readonly Attack Bubble = new Attack("Bubble", ElementType.Water, 20);
+    private static readonly Attack AquaJet = new Attack("Aqua Jet", ElementType.Water, 40);
+
+    private static readonly LegendaryAttack AbsorbLegendary = new LegendaryAttack(Absorb);
+    private static readonly LegendaryAttack EmberLegendary = new LegendaryAttack(Ember);
+    private static readonly LegendaryAttack BubbleLegendary = new LegendaryAttack(Bubble);
     
     private static void Main()
     {
         List<Pokemon> pokemons = [
-            new Chimchar(5, [_ember]),
-            new Piplup(5, [_bubble]),
-            new Turtwig(5, [_razorLeaf])];
+            new Chimchar(5, [Ember, EmberLegendary]),
+            new Piplup(5, [Bubble]),
+            new Turtwig(5, [Absorb])
+        ];
 
-        foreach (var pokemon in pokemons)
+        foreach (var pokemon in pokemons.ToList())
         {
-            pokemon.RaiseLevel();
+            pokemon.Speak();
             pokemon.Attack();
+            var evolved = pokemon.RaiseLevel();
 
-            if (pokemon is IEvolvable evolvable)
-            {
-                evolvable.Evolve();
-            }
+            if (evolved == null) continue;
+            pokemons.Add(evolved);
+            pokemons.Remove(pokemon);
+        }
+
+        foreach (var pokemon in pokemons.ToList())
+        {
+            pokemon.Speak();
+            pokemon.Attack();
+            var evolved = pokemon.RaiseLevel();
+
+            if (evolved == null) continue;
+            pokemons.Add(evolved);
+            pokemons.Remove(pokemon);
+        }
+
+        foreach (var pokemon in pokemons.ToList())
+        {
+            pokemon.Speak();
+            pokemon.Attack();
+            var evolved = pokemon.RaiseLevel();
+
+            if (evolved == null) continue;
+            pokemons.Add(evolved);
+            pokemons.Remove(pokemon);
         }
     }
 }

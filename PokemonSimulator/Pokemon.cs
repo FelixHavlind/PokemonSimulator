@@ -25,7 +25,6 @@ public abstract class Pokemon
     {
         Attacks.ElementAt(Random.Shared.Next(0, Attacks.Count)).Use(Level);
     }
-
     public void Attack()
     {
         for (var option = 0; option < Attacks.Count; option++)
@@ -34,11 +33,23 @@ public abstract class Pokemon
         }
         
         Console.WriteLine($"What will {Name} do?");
-        Attacks.ElementAt(int.Parse(Console.ReadLine()) - 1).Use(Level);
-    }
+        
+        var input = Console.ReadLine();
 
-    public void RaiseLevel()
+        if (!int.TryParse(input, out var result))
+        {
+            throw new ArgumentException("Input must be an integer.");
+        }
+        
+        Attacks.ElementAt(result - 1).Use(Level);
+    }
+    public virtual Pokemon? RaiseLevel()
     {
         Console.WriteLine($"{Name} grew to Lv. {++Level}!");
+        return null;
+    }
+    public virtual void Speak()
+    {
+        Console.WriteLine($"{Name}: *Generic Sounds*");
     }
 }
